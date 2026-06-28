@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SkillSphere</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--p:#6366f1;--ph:#4f46e5;--s:#8b5cf6;--a:#06b6d4;--bd:#0f172a;--bdr:#020617;--bc:rgba(30,41,59,.7);--bg:rgba(15,23,42,.6);--bl:rgba(255,255,255,.05);--tm:#f8fafc;--mu:#94a3b8;--brd:rgba(255,255,255,.1);--sh:0 8px 32px 0 rgba(0,0,0,.37);--t:all .3s cubic-bezier(.4,0,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif}
+body{background:var(--bd);color:var(--tm);line-height:1.6;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}a{text-decoration:none;color:var(--p);transition:var(--t)}a:hover{color:var(--a)}ul{list-style:none}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}.section{padding:80px 0}
+h1,h2,h3{font-weight:700;line-height:1.2;margin-bottom:.5em}
+.tg{background:linear-gradient(135deg,var(--a),var(--s),var(--p));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gb{background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(139,92,246,.15));border-bottom:1px solid var(--brd)}
+.gc{background:var(--bc);backdrop-filter:blur(12px);border:1px solid var(--brd);border-radius:20px;box-shadow:var(--sh)}
+button{cursor:pointer;font-family:inherit;border:none;outline:none;transition:var(--t)}
+.bp,.bs,.bso{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:9999px;font-weight:600;font-size:1rem}
+.bp{background:linear-gradient(135deg,var(--p),var(--s));color:#fff;box-shadow:0 4px 15px rgba(99,102,241,.4)}
+.bp:hover{background:linear-gradient(135deg,var(--ph),var(--p));transform:translateY(-2px);box-shadow:0 6px 20px rgba(99,102,241,.6)}
+.bs{background:var(--bl);color:var(--tm);border:1px solid var(--brd)}.bs:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.bso{background:transparent;color:var(--tm);border:1px solid var(--brd)}.bso:hover{background:rgba(255,255,255,.05)}
+.fw{width:100%}
+.navbar{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--brd);padding:15px 0}
+.nav-container{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.5rem;font-weight:700;display:flex;align-items:center;gap:10px;background:linear-gradient(to right,var(--a),var(--p));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer}
+.logo i{color:var(--a);-webkit-text-fill-color:initial}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links li a.nb{color:var(--mu);font-weight:500;padding:8px 16px;border-radius:9999px}
+.nav-links li a.nb:hover,.nav-links li a.nb.active{color:var(--tm)}
+.nav-links li a.nb.active{background:var(--bl)}
+.hamburger{display:none;font-size:1.5rem;cursor:pointer;color:var(--tm)}
+.vs{display:none}.vs.active{display:block}
+.hero{position:relative;padding:120px 20px;text-align:center;overflow:hidden;min-height:80vh;display:flex;align-items:center;justify-content:center}
+.hbs{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1}
+.shape{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5}
+.s1{width:400px;height:400px;background:var(--p);top:-100px;right:-100px}
+.s2{width:300px;height:300px;background:var(--a);bottom:-50px;left:-100px}
+.hero-content{max-width:800px;z-index:1}
+.hero h1{font-size:4rem;margin-bottom:20px;line-height:1.1}
+.hero p{font-size:1.2rem;color:var(--mu);margin-bottom:40px}
+.sc{display:flex;align-items:center;background:var(--bc);border:1px solid var(--brd);border-radius:9999px;padding:8px 8px 8px 24px;transition:var(--t)}
+.sc:focus-within{border-color:var(--p);box-shadow:0 0 0 2px rgba(99,102,241,.2)}
+.sc i{color:var(--mu)}.sc input{flex:1;background:transparent;border:none;color:var(--tm);padding:10px 15px;outline:none;font-size:1rem}
+.ls{max-width:600px;margin:0 auto;background:rgba(30,41,59,.8);backdrop-filter:blur(10px)}
+.stats-container{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
+.stat-card{padding:40px 20px;transition:transform .3s}.stat-card:hover{transform:translateY(-5px)}
+.stat-icon{font-size:2.5rem;color:var(--a);margin-bottom:15px}
+.stat-card h3{font-size:2.5rem;background:linear-gradient(135deg,var(--tm),var(--mu));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:5px}
+.stat-card p{color:var(--mu);font-weight:500}
+.ph{padding:60px 0;text-align:center}.ph h1{font-size:2.5rem;margin-bottom:10px}.ph p{color:var(--mu);font-size:1.1rem}
+.fb{display:grid;grid-template-columns:2fr 1fr;gap:20px;padding:20px;margin-bottom:40px}
+.fd{display:flex;align-items:center;background:var(--bc);border:1px solid var(--brd);border-radius:9999px;padding:0 20px;gap:10px}
+.fd i{color:var(--mu)}.fd select{flex:1;background:transparent;border:none;color:var(--tm);padding:15px 0;outline:none;font-size:1rem;cursor:pointer;appearance:none}
+.fd select option{background:var(--bd);color:var(--tm)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:30px}
+.skill-card{background:var(--bc);border:1px solid var(--brd);border-radius:12px;padding:25px;transition:var(--t);display:flex;flex-direction:column;height:100%}
+.skill-card:hover{transform:translateY(-8px);border-color:var(--p);box-shadow:0 15px 30px -10px rgba(0,0,0,.5),0 0 20px rgba(99,102,241,.1)}
+.sch{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:15px}
+.scat{font-size:.8rem;padding:4px 10px;background:rgba(99,102,241,.2);color:#a5b4fc;border-radius:9999px;font-weight:600}
+.scp{font-weight:700;color:var(--a)}
+.skill-card h3{font-size:1.25rem;margin-bottom:10px;color:var(--tm)}
+.scprov{display:flex;align-items:center;gap:10px;margin-bottom:15px;font-size:.9rem;color:var(--mu)}
+.scprov i{color:var(--p)}.scd{color:var(--mu);font-size:.95rem;flex:1;margin-bottom:20px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.empty{text-align:center;padding:60px 20px}.ei{width:80px;height:80px;background:rgba(255,255,255,.05);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.empty i{font-size:3rem;color:var(--mu)}.empty h3{font-size:1.5rem;margin-bottom:10px}.empty p{color:var(--mu)}
+
+/* ── Role Selection ── */
+.role-container{min-height:calc(100vh - 140px);display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.role-picker{width:100%;max-width:700px;text-align:center}
+.role-picker h2{font-size:2.2rem;margin-bottom:12px}
+.role-picker p{color:var(--mu);margin-bottom:40px;font-size:1.05rem}
+.role-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.role-card{background:var(--bc);border:2px solid var(--brd);border-radius:20px;padding:36px 28px;cursor:pointer;transition:var(--t);text-align:left}
+.role-card:hover{border-color:var(--p);transform:translateY(-6px);box-shadow:0 20px 40px -10px rgba(99,102,241,.3)}
+.role-card.selected{border-color:var(--a);box-shadow:0 0 0 3px rgba(6,182,212,.2)}
+.role-icon{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:18px}
+.role-icon.provider{background:rgba(99,102,241,.2);color:#a5b4fc}
+.role-icon.seeker{background:rgba(6,182,212,.2);color:#67e8f9}
+.role-card h3{font-size:1.3rem;margin-bottom:8px}
+.role-card p{color:var(--mu);font-size:.9rem;margin-bottom:0}
+.role-perks{margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.role-perk{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mu)}
+.role-perk i{font-size:.75rem;color:var(--a)}
+.role-badge{display:inline-block;font-size:.7rem;padding:3px 10px;border-radius:9999px;font-weight:700;margin-bottom:10px}
+.rb-provider{background:rgba(99,102,241,.2);color:#a5b4fc}
+.rb-seeker{background:rgba(6,182,212,.2);color:#67e8f9}
+.role-confirm-btn{margin-top:32px}
+
+/* ── Auth ── */
+.auth-container{min-height:calc(100vh - 140px);display:flex;align-items:center;justify-content:center;padding:40px 20px;position:relative;overflow:hidden}
+.ab{position:absolute;width:500px;height:500px;background:radial-gradient(circle,var(--p) 0%,transparent 70%);opacity:.15;z-index:0}
+.ab2{background:radial-gradient(circle,var(--a) 0%,transparent 70%)}
+.auth-card{position:relative;z-index:1;width:100%;max-width:450px;padding:40px}
+.back-btn{position:absolute;top:20px;left:20px;background:transparent;color:var(--mu);font-size:1.2rem;padding:10px}
+.back-btn:hover{color:var(--tm)}.auth-header{text-align:center;margin-bottom:30px}.auth-header h2{font-size:2rem}
+.role-indicator{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:9999px;font-size:.85rem;font-weight:600;margin-bottom:16px}
+.ri-provider{background:rgba(99,102,241,.2);color:#a5b4fc;border:1px solid rgba(99,102,241,.3)}
+.ri-seeker{background:rgba(6,182,212,.2);color:#67e8f9;border:1px solid rgba(6,182,212,.3)}
+.fg{margin-bottom:20px;text-align:left}.fg label{display:block;margin-bottom:8px;font-weight:500;color:var(--tm);font-size:.95rem}
+.ii{position:relative;display:flex;align-items:center}.ii>i:first-child{position:absolute;left:15px;color:var(--mu)}
+.fg input,.fg select,.fg textarea{width:100%;background:rgba(15,23,42,.5);border:1px solid var(--brd);border-radius:8px;color:var(--tm);padding:12px 15px;font-size:1rem;transition:var(--t);outline:none}
+.ii input,.ii select{padding-left:45px}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--p);box-shadow:0 0 0 2px rgba(99,102,241,.2);background:rgba(15,23,42,.8)}
+.fg textarea{resize:vertical;min-height:100px}
+.pw i.tp{position:absolute;right:15px;cursor:pointer;color:var(--mu)}.pw i.tp:hover{color:var(--tm)}
+.ae{color:#ef4444;font-size:.9rem;margin-bottom:15px;text-align:center;min-height:20px}
+.af{margin-top:25px;text-align:center;color:var(--mu);font-size:.95rem}
+
+/* ── Dashboard ── */
+.dg{display:grid;grid-template-columns:350px 1fr;gap:30px;align-items:start}
+.ss{position:sticky;top:100px}.asc{padding:25px}.ch{border-bottom:1px solid var(--brd);padding-bottom:15px;margin-bottom:20px}
+.dsh{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.sp{background:rgba(6,182,212,.15);color:var(--a);padding:5px 15px;border-radius:9999px;font-weight:600;font-size:.9rem}
+.role-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:9999px;font-size:.8rem;font-weight:700}
+.rt-provider{background:rgba(99,102,241,.2);color:#a5b4fc}
+.rt-seeker{background:rgba(6,182,212,.2);color:#67e8f9}
+
+/* ── Tabs / Inbox / Profile ── */
+.tabs{display:flex;gap:8px;margin-bottom:30px;border-bottom:1px solid var(--brd);padding-bottom:0}
+.tab{padding:10px 20px;border-radius:8px 8px 0 0;font-weight:600;color:var(--mu);background:transparent;border:1px solid transparent;border-bottom:none;margin-bottom:-1px}
+.tab.active{color:var(--tm);background:var(--bc);border-color:var(--brd)}
+.tab:hover:not(.active){color:var(--tm)}
+.inbox-item{background:var(--bc);border:1px solid var(--brd);border-radius:12px;padding:20px;margin-bottom:16px;transition:var(--t);position:relative}
+.inbox-item:hover{border-color:var(--p)}.inbox-item.unread{border-left:3px solid var(--p)}
+.inbox-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.inbox-from{font-weight:600;color:var(--tm)}.inbox-skill{font-size:.85rem;color:var(--a)}
+.inbox-time{font-size:.8rem;color:var(--mu)}.inbox-msg{color:var(--mu);font-size:.95rem;margin-bottom:12px}
+.inbox-contact{font-size:.85rem;color:var(--p)}
+.badge{background:linear-gradient(135deg,var(--p),var(--s));color:#fff;border-radius:9999px;font-size:.7rem;padding:2px 7px;font-weight:700;vertical-align:middle;margin-left:6px}
+
+/* ── Seeker inbox ── */
+.sent-item{background:var(--bc);border:1px solid var(--brd);border-radius:12px;padding:20px;margin-bottom:16px}
+.sent-item .status-badge{font-size:.75rem;padding:3px 10px;border-radius:9999px;font-weight:700}
+.sb-pending{background:rgba(234,179,8,.15);color:#fde047}
+.sb-read{background:rgba(16,185,129,.15);color:#6ee7b7}
+
+/* ── Profile ── */
+.profile-header{display:flex;align-items:center;gap:24px;padding:30px;margin-bottom:30px}
+.avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--s));display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:#fff;flex-shrink:0}
+.profile-info h2{font-size:1.8rem;margin-bottom:4px}.profile-info p{color:var(--mu)}
+.profile-stat{text-align:center;padding:20px;background:rgba(99,102,241,.08);border-radius:12px}
+.profile-stat h3{font-size:1.8rem;color:var(--a)}.profile-stat p{color:var(--mu);font-size:.9rem}
+.profile-stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px}
+.del-btn{background:rgba(239,68,68,.15);color:#ef4444;border:1px solid rgba(239,68,68,.3);border-radius:8px;padding:6px 14px;font-size:.85rem}
+.del-btn:hover{background:rgba(239,68,68,.25)}
+
+/* ── Toast ── */
+#toast-container{position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--bc);backdrop-filter:blur(10px);border-left:4px solid var(--p);color:var(--tm);padding:15px 20px;border-radius:8px;box-shadow:var(--sh);display:flex;align-items:center;gap:15px;min-width:300px;animation:tsi .3s ease-out forwards}
+.toast.success{border-color:#10b981}.toast.success i{color:#10b981}
+.toast.error{border-color:#ef4444}.toast.error i{color:#ef4444}
+@keyframes tsi{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes tfo{from{opacity:1}to{transform:translateX(100%);opacity:0}}
+
+/* ── Modal ── */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:1000;align-items:center;justify-content:center}
+.modal.active{display:flex}.mb{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(2,6,23,.8);backdrop-filter:blur(4px)}
+.mc{position:relative;width:100%;max-width:500px;padding:30px;z-index:1001}
+.cm{position:absolute;top:20px;right:20px;font-size:1.5rem;color:var(--mu);cursor:pointer}.cm:hover{color:var(--tm)}
+.rs{background:rgba(255,255,255,.05);padding:15px;border-radius:8px;margin-bottom:20px}
+footer{background:rgba(15,23,42,.9);border-top:1px solid var(--brd);padding:30px 0;margin-top:auto}
+.fc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:15px}.fc p{color:var(--mu);font-size:.9rem}
+.shf{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem}
+@media(max-width:992px){.dg{grid-template-columns:1fr}.ss{position:static}.hero h1{font-size:3rem}}
+@media(max-width:768px){.nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--bdr);flex-direction:column;padding:20px 0;border-bottom:1px solid var(--brd)}.nav-links.active{display:flex}.hamburger{display:block}.stats-container{grid-template-columns:1fr}.fb{grid-template-columns:1fr}.profile-stats-grid{grid-template-columns:1fr 1fr}.role-cards{grid-template-columns:1fr}}
+@media(max-width:480px){.hero h1{font-size:2.2rem}.auth-card{padding:30px 20px}.shf{flex-direction:column;gap:15px;align-items:flex-start}.profile-header{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<div id="toast-container"></div>
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo" onclick="nav('home-view')"><i class="fa-solid fa-link"></i> SkillSphere</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#" data-t="home-view" class="nb active">Home</a></li>
+      <li><a href="#" data-t="browse-view" class="nb">Browse Skills</a></li>
+      <li class="go"><a href="#" data-t="role-view" class="nb bso">Register</a></li>
+      <li class="go"><a href="#" data-t="login-view" class="nb bp">Login</a></li>
+      <li class="uo" style="display:none"><a href="#" data-t="dashboard-view" class="nb">Dashboard</a></li>
+      <li class="uo" style="display:none"><a href="#" data-t="inbox-view" class="nb" id="inbox-nav">Inbox</a></li>
+      <li class="uo" style="display:none"><a href="#" data-t="profile-view" class="nb">Profile</a></li>
+      <li class="uo" style="display:none"><a href="#" id="logout-btn" class="nb bso">Logout</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></div>
+  </div>
+</nav>
+
+<main id="app-container">
+  <!-- Home -->
+  <section id="home-view" class="vs active">
+    <div class="hero">
+      <div class="hbs"><div class="shape s1"></div><div class="shape s2"></div></div>
+      <div class="hero-content">
+        <h1>Connect. Learn. <span class="tg">Showcase Skills.</span></h1>
+        <p>Your centralized digital platform to offer and discover skills. Share your knowledge, earn part-time, and collaborate with peers.</p>
+        <div class="sc ls"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="hero-search" placeholder="What skill are you looking for?"><button class="bp" id="hero-search-btn">Find Skills</button></div>
+      </div>
+    </div>
+    <div class="container section">
+      <div class="stats-container">
+        <div class="stat-card gc"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><h3 id="stat-users">0</h3><p>Registered Students</p></div>
+        <div class="stat-card gc"><div class="stat-icon"><i class="fa-solid fa-briefcase"></i></div><h3 id="stat-skills">0</h3><p>Skills Offered</p></div>
+        <div class="stat-card gc"><div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div><h3>6</h3><p>Service Categories</p></div>
+      </div>
+    </div>
+    <div class="container section">
+      <div class="shf"><h2 style="font-size:2rem">Trending Skills</h2><button class="bs" onclick="nav('browse-view')">View All <i class="fa-solid fa-arrow-right"></i></button></div>
+      <div class="skills-grid" id="trending-skills-container"></div>
+    </div>
+  </section>
+
+  <!-- Browse -->
+  <section id="browse-view" class="vs">
+    <div class="ph gb"><div class="container"><h1>Browse Skills</h1><p>Discover talented students and request their services.</p></div></div>
+    <div class="container section">
+      <div class="fb gc">
+        <div class="sc"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="browse-search" placeholder="Search by title, category, description..."></div>
+        <div class="fd"><i class="fa-solid fa-filter"></i>
+          <select id="category-filter">
+            <option value="All">All Categories</option>
+            <option>Technology</option><option>Creative</option><option>Food &amp; Culinary</option><option>Agriculture</option><option>Education</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div id="no-skills-msg" class="empty" style="display:none"><div class="ei"><i class="fa-solid fa-search"></i></div><h3>Skill service does not exist</h3><p>Try adjusting your search criteria.</p></div>
+      <div class="skills-grid" id="browse-skills-container"></div>
+    </div>
+  </section>
+
+  <!-- Role Selection -->
+  <section id="role-view" class="vs">
+    <div class="role-container">
+      <div class="role-picker">
+        <h2>Join <span class="tg">SkillSphere</span></h2>
+        <p>Choose how you want to use the platform. You can always switch later from your profile.</p>
+        <div class="role-cards">
+          <div class="role-card" id="card-provider" onclick="selectRole('provider')">
+            <div class="role-icon provider"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <span class="role-badge rb-provider">Service Provider</span>
+            <h3>I offer skills</h3>
+            <p>Share your expertise, list your services, and earn income from peers.</p>
+            <div class="role-perks">
+              <div class="role-perk"><i class="fa-solid fa-check-circle"></i> Post unlimited skill listings</div>
+              <div class="role-perk"><i class="fa-solid fa-check-circle"></i> Receive service requests</div>
+              <div class="role-perk"><i class="fa-solid fa-check-circle"></i> Build your portfolio</div>
+              <div class="role-perk"><i class="fa-solid fa-check-circle"></i> Manage your inbox</div>
+            </div>
+          </div>
+          <div class="role-card" id="card-seeker" onclick="selectRole('seeker')">
+            <div class="role-icon seeker"><i class="fa-solid fa-magnifying-glass-dollar"></i></div>
+            <span class="role-badge rb-seeker">Service Seeker</span>
+            <h3>I need skills</h3>
+            <p>Discover talented peers, request services, and collaborate on your projects.</p>
+            <div class="role-perks">
+              <div class="role-perk"><i class="fa-solid fa-check-circle"></i> Browse all skill listings</div>
+              <div class="role-perk"><i class="fa-solid fa-check-circle"></i> Send service requests</div>
+              <div class="role-perk"><i class="fa-solid fa-check-circle"></i> Track your requests</div>
+              <div class="role-perk"><i class="fa-solid fa-check-circle"></i> Connect with providers</div>
+            </div>
+          </div>
+        </div>
+        <div class="role-confirm-btn">
+          <button class="bp" id="proceed-btn" style="opacity:.4;pointer-events:none;padding:14px 40px;font-size:1.05rem" onclick="proceedToRegister()">
+            Continue to Register <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+        <p style="color:var(--mu);font-size:.85rem;margin-top:16px">Already have an account? <a href="#" onclick="nav('login-view')">Login here</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Register -->
+  <section id="register-view" class="vs">
+    <div class="auth-container"><div class="ab"></div>
+      <div class="auth-card gc">
+        <button class="back-btn" onclick="nav('role-view')"><i class="fa-solid fa-arrow-left"></i></button>
+        <div class="auth-header">
+          <div id="reg-role-indicator"></div>
+          <h2>Create Account</h2>
+          <p id="reg-role-sub">Fill in your details below.</p>
+        </div>
+        <form onsubmit="event.preventDefault();handleRegister()">
+          <div class="fg"><label>Full Name</label><div class="ii"><i class="fa-regular fa-user"></i><input type="text" id="reg-name" required placeholder="John Doe"></div></div>
+          <div class="fg"><label>College / University</label><div class="ii"><i class="fa-solid fa-building-columns"></i><input type="text" id="reg-college" required placeholder="University of Technology"></div></div>
+          <div class="fg"><label>Email Address</label><div class="ii"><i class="fa-regular fa-envelope"></i><input type="email" id="reg-email" required placeholder="john@example.com"></div></div>
+          <div class="fg"><label>Password</label><div class="pw ii"><i class="fa-solid fa-lock"></i><input type="password" id="reg-password" minlength="6" required placeholder="Min. 6 characters"><i class="fa-regular fa-eye-slash tp" data-target="reg-password"></i></div></div>
+          <div class="ae" id="reg-error"></div>
+          <button type="submit" class="bp fw">Register Now</button>
+        </form>
+        <div class="af">Already have an account? <a href="#" onclick="nav('login-view')">Login here</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login -->
+  <section id="login-view" class="vs">
+    <div class="auth-container"><div class="ab ab2"></div>
+      <div class="auth-card gc">
+        <button class="back-btn" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i></button>
+        <div class="auth-header"><h2>Welcome <span class="tg">Back</span></h2><p>Login to access your dashboard.</p></div>
+        <form onsubmit="event.preventDefault();handleLogin()">
+          <div class="fg"><label>Email Address</label><div class="ii"><i class="fa-regular fa-envelope"></i><input type="email" id="log-email" required placeholder="john@example.com"></div></div>
+          <div class="fg"><label>Password</label><div class="pw ii"><i class="fa-solid fa-lock"></i><input type="password" id="log-password" required placeholder="Enter password"><i class="fa-regular fa-eye-slash tp" data-target="log-password"></i></div></div>
+          <div class="ae" id="log-error"></div>
+          <button type="submit" class="bp fw">Login to Dashboard</button>
+        </form>
+        <div class="af">Don't have an account? <a href="#" onclick="nav('role-view')">Register here</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dashboard-view" class="vs">
+    <div class="ph gb">
+      <div class="container">
+        <h1>Dashboard</h1>
+        <p id="dashboard-welcome">Welcome, student!</p>
+        <div id="dashboard-role-info" style="margin-top:10px"></div>
+      </div>
+    </div>
+    <div class="container section">
+      <!-- Provider Dashboard -->
+      <div id="provider-dashboard">
+        <div class="dg">
+          <div class="ss">
+            <div class="gc asc">
+              <div class="ch"><h3><i class="fa-solid fa-plus-circle"></i> Add a New Skill</h3></div>
+              <form onsubmit="event.preventDefault();handleAddSkill()">
+                <div class="fg"><label>Skill Title</label><input type="text" id="skill-title" required placeholder="e.g. Graphic Design"></div>
+                <div class="fg"><label>Category</label>
+                  <select id="skill-category" required><option value="" disabled selected>Select a category</option>
+                    <option>Technology</option><option>Creative</option><option>Food &amp; Culinary</option><option>Agriculture</option><option>Education</option><option>Other</option>
+                  </select>
+                </div>
+                <div class="fg"><label>Description</label><textarea id="skill-desc" rows="3" required placeholder="Describe your service..."></textarea></div>
+                <div class="fg"><label>Price / Rate</label><div class="ii"><i class="fa-solid fa-tag"></i><input type="text" id="skill-price" required placeholder="e.g. $15/hr or Free"></div></div>
+                <div class="fg"><label>Contact Info</label><div class="ii"><i class="fa-solid fa-address-book"></i><input type="text" id="skill-contact" required placeholder="e.g. Phone/Discord"></div></div>
+                <button type="submit" class="bp fw">Post Skill</button>
+              </form>
+            </div>
+          </div>
+          <div>
+            <div class="dsh"><h2>My Listed Skills</h2><div class="sp"><span id="my-skills-count">0</span> Active</div></div>
+            <div id="my-skills-empty" class="empty gc"><div class="ei"><i class="fa-solid fa-rocket"></i></div><h3>No skills listed yet</h3><p>Use the form on the left to add your first skill.</p></div>
+            <div class="skills-grid" id="my-skills-container"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Seeker Dashboard -->
+      <div id="seeker-dashboard" style="display:none">
+        <div class="dsh">
+          <h2>Discover Skills</h2>
+          <button class="bp" onclick="nav('browse-view')"><i class="fa-solid fa-compass"></i> Browse All Skills</button>
+        </div>
+        <div class="gc" style="padding:30px;margin-bottom:40px;text-align:center">
+          <div style="font-size:3rem;margin-bottom:16px">🔍</div>
+          <h3 style="margin-bottom:8px">Find the skills you need</h3>
+          <p style="color:var(--mu);margin-bottom:24px">Browse available services from talented students in your university community.</p>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+            <button class="bs" onclick="browseCategory('Technology')"><i class="fa-solid fa-code"></i> Technology</button>
+            <button class="bs" onclick="browseCategory('Creative')"><i class="fa-solid fa-palette"></i> Creative</button>
+            <button class="bs" onclick="browseCategory('Education')"><i class="fa-solid fa-book"></i> Education</button>
+            <button class="bs" onclick="browseCategory('Food &amp; Culinary')"><i class="fa-solid fa-utensils"></i> Food &amp; Culinary</button>
+            <button class="bs" onclick="browseCategory('Other')"><i class="fa-solid fa-ellipsis"></i> Other</button>
+          </div>
+        </div>
+        <div class="dsh"><h2>My Sent Requests</h2><div class="sp" id="seeker-req-count">0 Sent</div></div>
+        <div id="seeker-requests-empty" class="empty gc"><div class="ei"><i class="fa-solid fa-paper-plane"></i></div><h3>No requests sent yet</h3><p>Browse skills and send your first service request.</p></div>
+        <div id="seeker-requests-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inbox (provider only) -->
+  <section id="inbox-view" class="vs">
+    <div class="ph gb"><div class="container"><h1>Inbox</h1><p>Service requests from other students.</p></div></div>
+    <div class="container section">
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('unread')">Unread <span id="unread-count-tab"></span></button>
+        <button class="tab" onclick="switchTab('all')">All Requests</button>
+      </div>
+      <div id="inbox-empty" class="empty" style="display:none"><div class="ei"><i class="fa-solid fa-inbox"></i></div><h3>No requests yet</h3><p>When someone requests your skill, it'll appear here.</p></div>
+      <div id="inbox-container"></div>
+    </div>
+  </section>
+
+  <!-- Profile -->
+  <section id="profile-view" class="vs">
+    <div class="ph gb"><div class="container"><h1>My Profile</h1><p>Your student profile.</p></div></div>
+    <div class="container section">
+      <div class="gc profile-header" id="profile-header"></div>
+      <div class="profile-stats-grid" id="profile-stats"></div>
+      <div id="provider-profile-skills">
+        <div class="shf"><h2 style="font-size:1.5rem">My Skills</h2></div>
+        <div id="profile-skills-empty" class="empty" style="display:none"><div class="ei"><i class="fa-solid fa-rocket"></i></div><h3>No skills posted</h3><p>Go to your dashboard to add skills.</p></div>
+        <div class="skills-grid" id="profile-skills-container"></div>
+      </div>
+      <div id="seeker-profile-section" style="display:none">
+        <div class="gc" style="padding:24px;text-align:center">
+          <p style="color:var(--mu);margin-bottom:16px">As a Service Seeker, you can browse and request skills from providers.</p>
+          <button class="bp" onclick="nav('browse-view')"><i class="fa-solid fa-compass"></i> Browse Skills</button>
+        </div>
+      </div>
+      <!-- Switch Role -->
+      <div style="margin-top:40px;border-top:1px solid var(--brd);padding-top:30px">
+        <h3 style="margin-bottom:8px;font-size:1rem">Switch Account Type</h3>
+        <p style="color:var(--mu);font-size:.9rem;margin-bottom:16px">Want to both offer and seek skills? Switch your account type anytime.</p>
+        <button class="bso" id="switch-role-btn" onclick="switchRole()" style="padding:10px 24px;font-size:.9rem"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="container fc"><div style="font-weight:700;font-size:1.2rem;color:var(--a)"><i class="fa-solid fa-link"></i> SkillSphere</div><p>&copy; 2026 SkillSphere. A digital platform for students to connect, learn, and showcase skills.</p></div></footer>
+
+<!-- Request Modal -->
+<div id="request-modal" class="modal">
+  <div class="mb"></div>
+  <div class="mc gc">
+    <span class="cm">&times;</span>
+    <h2>Request Service</h2>
+    <div class="rs"><p><strong>To:</strong> <span id="req-provider-name"></span></p><p><strong>Service:</strong> <span id="req-skill-title"></span></p></div>
+    <form onsubmit="event.preventDefault();handleRequestService()">
+      <input type="hidden" id="req-skill-id">
+      <div class="fg"><label>Your Contact Info</label><input type="text" id="req-contact" required placeholder="Email or Phone"></div>
+      <div class="fg"><label>Message</label><textarea id="request-msg" rows="4" required placeholder="Hi, I am interested in your service..."></textarea></div>
+      <button type="submit" class="bp fw">Send Request</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const SK='skillSphere_data_v4';
+let mem={users:[],currentUser:null,skills:[
+  {id:1,title:'Python Web Scraping',category:'Technology',desc:'Can build custom scripts to scrape data from websites efficiently.',price:'$15/hr',provider:'Alice S.',providerEmail:'alice@test.com',contact:'Discord: alice_s'},
+  {id:2,title:'Logo & Graphic Design',category:'Creative',desc:'I design modern logos using Illustrator and Canva.',price:'$20/project',provider:'Bob D.',providerEmail:'bob@test.com',contact:'Email: bob@test.com'},
+  {id:3,title:'Math & Physics Tutoring',category:'Education',desc:'College-level tutoring for Calculus and Physics.',price:'$10/hr',provider:'Charlie T.',providerEmail:'charlie@test.com',contact:'Phone: 555-0100'},
+  {id:4,title:'Meal Prep & Baking',category:'Food & Culinary',desc:'I can prep healthy weekly meals or bake for events.',price:'Negotiable',provider:'Diana C.',providerEmail:'diana@test.com',contact:'Insta: @diana_bakes'},
+  {id:5,title:'Resume Review',category:'Other',desc:'Will review and improve your resume for tech internships.',price:'Free/Trade',provider:'Eve R.',providerEmail:'eve@test.com',contact:'LinkedIn: /in/ever'}
+],requests:[]};
+
+function getStore(){try{const d=localStorage.getItem(SK);return d?JSON.parse(d):mem;}catch{return mem;}}
+function setStore(d){try{localStorage.setItem(SK,JSON.stringify(d));}catch{mem=d;}}
+if(!localStorage.getItem(SK))localStorage.setItem(SK,JSON.stringify(mem));
+
+const views=['home-view','browse-view','role-view','register-view','login-view','dashboard-view','inbox-view','profile-view'];
+let hist=['home-view'],inboxTab='unread',pendingRole=null;
+
+function nav(id){
+  views.forEach(v=>{const e=document.getElementById(v);if(e)e.classList.remove('active');});
+  document.getElementById(id)?.classList.add('active');
+  document.querySelectorAll('.nb[data-t]').forEach(l=>l.classList.toggle('active',l.dataset.t===id));
+  document.getElementById('nav-links').classList.remove('active');
+  if(hist[hist.length-1]!==id)hist.push(id);
+  if(id==='browse-view')renderBrowse();
+  if(id==='home-view')renderHome();
+  if(id==='dashboard-view')renderDash();
+  if(id==='inbox-view')renderInbox();
+  if(id==='profile-view')renderProfile();
+}
+
+document.querySelectorAll('.nb[data-t]').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();nav(l.dataset.t);}));
+document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('nav-links').classList.toggle('active'));
+function goBack(){hist.length>1?hist.pop()&&nav(hist.pop()):nav('home-view');}
+
+function toast(msg,type='success'){
+  const c=document.getElementById('toast-container'),t=document.createElement('div');
+  t.className=`toast ${type}`;
+  t.innerHTML=`${type==='success'?'<i class="fa-solid fa-circle-check"></i>':'<i class="fa-solid fa-circle-exclamation"></i>'}<span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(()=>{t.style.animation='tfo .3s ease-in forwards';setTimeout(()=>t.remove(),300);},3000);
+}
+
+// ── Role Selection ──
+function selectRole(role){
+  pendingRole=role;
+  document.getElementById('card-provider').classList.toggle('selected',role==='provider');
+  document.getElementById('card-seeker').classList.toggle('selected',role==='seeker');
+  const btn=document.getElementById('proceed-btn');
+  btn.style.opacity='1';btn.style.pointerEvents='auto';
+}
+
+function proceedToRegister(){
+  if(!pendingRole)return;
+  const ind=document.getElementById('reg-role-indicator');
+  const sub=document.getElementById('reg-role-sub');
+  if(pendingRole==='provider'){
+    ind.innerHTML='<div class="role-indicator ri-provider"><i class="fa-solid fa-chalkboard-user"></i> Registering as Service Provider</div>';
+    sub.innerText='You\'ll be able to post skills and receive requests.';
+  } else {
+    ind.innerHTML='<div class="role-indicator ri-seeker"><i class="fa-solid fa-magnifying-glass-dollar"></i> Registering as Service Seeker</div>';
+    sub.innerText='You\'ll be able to browse and request services.';
+  }
+  nav('register-view');
+}
+
+// ── Auth ──
+function handleRegister(){
+  const s=getStore(),n=document.getElementById('reg-name').value,c=document.getElementById('reg-college').value,
+    e=document.getElementById('reg-email').value,p=document.getElementById('reg-password').value,
+    err=document.getElementById('reg-error');
+  if(s.users.find(u=>u.email===e)){err.innerText='Email already registered.';return;}
+  const u={id:Date.now(),name:n,college:c,email:e,password:p,role:pendingRole||'seeker'};
+  s.users.push(u);s.currentUser=u;setStore(s);err.innerText='';updateUI();
+  toast(`Welcome, ${n}! Registered as ${u.role==='provider'?'Service Provider':'Service Seeker'}.`);
+  nav('dashboard-view');
+}
+
+function handleLogin(){
+  const s=getStore(),e=document.getElementById('log-email').value,p=document.getElementById('log-password').value,err=document.getElementById('log-error');
+  const u=s.users.find(u=>u.email===e&&u.password===p);
+  if(!u){err.innerText='Invalid email or password.';return;}
+  s.currentUser=u;setStore(s);err.innerText='';updateUI();toast('Logged in successfully!');nav('dashboard-view');
+}
+
+document.getElementById('logout-btn').addEventListener('click',e=>{
+  e.preventDefault();const s=getStore();s.currentUser=null;setStore(s);updateUI();toast('Logged out.');nav('home-view');
+});
+
+function updateUI(){
+  const s=getStore(),l=!!s.currentUser;
+  document.querySelectorAll('.go').forEach(e=>e.style.display=l?'none':'block');
+  document.querySelectorAll('.uo').forEach(e=>e.style.display=l?'block':'none');
+  if(l){
+    const isProvider=s.currentUser.role==='provider';
+    document.getElementById('dashboard-welcome').innerText=`Welcome back, ${s.currentUser.name}!`;
+    // Show inbox only for providers
+    const inboxLi=document.getElementById('inbox-nav').parentElement;
+    inboxLi.style.display=isProvider?'block':'none';
+    if(isProvider){
+      const cnt=unreadCount(),nav=document.getElementById('inbox-nav');
+      nav.innerHTML=`Inbox${cnt>0?`<span class="badge">${cnt}</span>`:''}`;
+    }
+    const rb=document.getElementById('switch-role-btn');
+    if(rb)rb.innerText=isProvider?'Switch to Service Seeker':'Switch to Service Provider';
+  }
+}
+
+function switchRole(){
+  const s=getStore();if(!s.currentUser)return;
+  const newRole=s.currentUser.role==='provider'?'seeker':'provider';
+  s.currentUser.role=newRole;
+  const u=s.users.find(x=>x.id===s.currentUser.id);
+  if(u)u.role=newRole;
+  setStore(s);updateUI();
+  toast(`Switched to ${newRole==='provider'?'Service Provider':'Service Seeker'}!`);
+  renderProfile();renderDash();
+}
+
+function unreadCount(){
+  const s=getStore();if(!s.currentUser)return 0;
+  const myIds=new Set(s.skills.filter(x=>x.providerEmail===s.currentUser.email).map(x=>x.id));
+  return s.requests.filter(r=>myIds.has(Number(r.skillId))&&!r.read).length;
+}
+
+// ── Skills ──
+function handleAddSkill(){
+  const s=getStore();if(!s.currentUser)return;
+  s.skills.push({id:Date.now(),title:document.getElementById('skill-title').value,category:document.getElementById('skill-category').value,desc:document.getElementById('skill-desc').value,price:document.getElementById('skill-price').value,contact:document.getElementById('skill-contact').value,provider:s.currentUser.name,providerEmail:s.currentUser.email});
+  setStore(s);document.querySelector('#provider-dashboard form').reset();toast('Skill added!');renderDash();
+}
+
+function deleteSkill(id){
+  const s=getStore();s.skills=s.skills.filter(x=>x.id!==id);setStore(s);toast('Skill removed.');renderDash();
+}
+
+function renderDash(){
+  const s=getStore();if(!s.currentUser)return;
+  const isProvider=s.currentUser.role==='provider';
+  document.getElementById('provider-dashboard').style.display=isProvider?'block':'none';
+  document.getElementById('seeker-dashboard').style.display=isProvider?'none':'block';
+  const roleLabel=isProvider?'<span class="role-tag rt-provider"><i class="fa-solid fa-chalkboard-user"></i> Service Provider</span>':'<span class="role-tag rt-seeker"><i class="fa-solid fa-magnifying-glass-dollar"></i> Service Seeker</span>';
+  document.getElementById('dashboard-role-info').innerHTML=roleLabel;
+
+  if(isProvider){
+    const my=s.skills.filter(x=>x.providerEmail===s.currentUser.email),c=document.getElementById('my-skills-container'),em=document.getElementById('my-skills-empty');
+    document.getElementById('my-skills-count').innerText=my.length;c.innerHTML='';
+    em.style.display=my.length===0?'block':'none';
+    my.forEach(sk=>{
+      const d=document.createElement('div');d.className='skill-card';
+      d.innerHTML=`<div class="sch"><span class="scat">${sk.category}</span><span class="scp">${sk.price}</span></div><h3>${sk.title}</h3><p class="scd">${sk.desc}</p><p class="scprov" style="margin-bottom:12px"><i class="fa-solid fa-address-book"></i> ${sk.contact}</p><button class="del-btn" onclick="deleteSkill(${sk.id})"><i class="fa-solid fa-trash"></i> Remove</button>`;
+      c.appendChild(d);
+    });
+  } else {
+    // Seeker: show sent requests
+    const myReqs=s.requests.filter(r=>r.requester===s.currentUser.email);
+    const rc=document.getElementById('seeker-requests-container'),re=document.getElementById('seeker-requests-empty');
+    document.getElementById('seeker-req-count').innerText=`${myReqs.length} Sent`;
+    rc.innerHTML='';re.style.display=myReqs.length===0?'block':'none';
+    myReqs.slice().reverse().forEach(r=>{
+      const sk=s.skills.find(x=>x.id===Number(r.skillId));
+      const d=document.createElement('div');d.className='sent-item';
+      d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px"><div><p style="font-weight:700;margin-bottom:4px">${sk?sk.title:'Deleted service'}</p><p style="color:var(--mu);font-size:.85rem"><i class="fa-solid fa-user-graduate"></i> ${sk?sk.provider:'N/A'}</p></div><span class="status-badge ${r.read?'sb-read':'sb-pending'}">${r.read?'Seen':'Pending'}</span></div><p style="color:var(--mu);font-size:.9rem;margin-bottom:8px">${r.message}</p><p style="font-size:.8rem;color:var(--mu)"><i class="fa-regular fa-clock"></i> ${new Date(r.id).toLocaleDateString()}</p>`;
+      rc.appendChild(d);
+    });
+  }
+}
+
+function cardHTML(sk){
+  return `<div class="skill-card"><div class="sch"><span class="scat">${sk.category}</span><span class="scp">${sk.price}</span></div><h3>${sk.title}</h3><p class="scprov"><i class="fa-solid fa-user-graduate"></i> ${sk.provider}</p><p class="scd">${sk.desc}</p><button class="bp fw" onclick="openModal(${sk.id})">Request Service</button></div>`;
+}
+
+function renderBrowse(){
+  const s=getStore(),c=document.getElementById('browse-skills-container'),em=document.getElementById('no-skills-msg'),q=document.getElementById('browse-search').value.toLowerCase(),cat=document.getElementById('category-filter').value;
+  const f=s.skills.filter(x=>(x.title.toLowerCase().includes(q)||x.desc.toLowerCase().includes(q)||x.category.toLowerCase().includes(q))&&(cat==='All'||x.category===cat));
+  c.innerHTML=f.map(cardHTML).join('');em.style.display=f.length===0?'block':'none';
+}
+
+document.getElementById('browse-search').addEventListener('input',renderBrowse);
+document.getElementById('category-filter').addEventListener('change',renderBrowse);
+document.getElementById('hero-search-btn').addEventListener('click',()=>{document.getElementById('browse-search').value=document.getElementById('hero-search').value;nav('browse-view');});
+document.getElementById('hero-search').addEventListener('keypress',e=>{if(e.key==='Enter'){document.getElementById('browse-search').value=e.target.value;nav('browse-view');}});
+
+function browseCategory(cat){
+  document.getElementById('category-filter').value=cat;
+  nav('browse-view');
+}
+
+function renderHome(){
+  const s=getStore();
+  document.getElementById('stat-users').innerText=s.users.length||'15+';
+  document.getElementById('stat-skills').innerText=s.skills.length;
+  document.getElementById('trending-skills-container').innerHTML=s.skills.slice().reverse().slice(0,3).map(cardHTML).join('');
+}
+
+// ── Inbox (provider) ──
+function switchTab(tab){
+  inboxTab=tab;
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',(tab==='unread'&&i===0)||(tab==='all'&&i===1)));
+  renderInbox();
+}
+
+function renderInbox(){
+  const s=getStore();if(!s.currentUser)return;
+  const mySkillIds=new Set(s.skills.filter(x=>x.providerEmail===s.currentUser.email).map(x=>x.id));
+  let reqs=s.requests.filter(r=>mySkillIds.has(Number(r.skillId)));
+  if(inboxTab==='unread')reqs=reqs.filter(r=>!r.read);
+  const cnt=s.requests.filter(r=>mySkillIds.has(Number(r.skillId))&&!r.read).length;
+  document.getElementById('unread-count-tab').innerHTML=cnt>0?`<span class="badge">${cnt}</span>`:'';
+  const box=document.getElementById('inbox-container'),em=document.getElementById('inbox-empty');
+  box.innerHTML='';em.style.display=reqs.length===0?'block':'none';
+  reqs.slice().reverse().forEach(r=>{
+    const sk=s.skills.find(x=>x.id===Number(r.skillId));
+    const requester=s.users.find(u=>u.email===r.requester);
+    const d=document.createElement('div');d.className='inbox-item'+(r.read?'':' unread');
+    d.innerHTML=`<div class="inbox-meta"><div><span class="inbox-from">${requester?requester.name:r.requester}</span>${!r.read?'<span class="badge">New</span>':''}</div><span class="inbox-time">${new Date(r.id).toLocaleDateString()}</span></div><p class="inbox-skill"><i class="fa-solid fa-briefcase"></i> For: <strong>${sk?sk.title:'Deleted skill'}</strong></p><p class="inbox-msg">${r.message}</p><p class="inbox-contact"><i class="fa-solid fa-address-book"></i> Contact: ${r.contact}</p>${!r.read?`<button class="bs" style="margin-top:10px;padding:6px 16px;font-size:.85rem" onclick="markRead(${r.id})">Mark as Read</button>`:''}`;
+    box.appendChild(d);
+  });
+  updateUI();
+}
+
+function markRead(id){
+  const s=getStore();const r=s.requests.find(x=>x.id===id);if(r)r.read=true;setStore(s);renderInbox();
+}
+
+// ── Profile ──
+function renderProfile(){
+  const s=getStore();if(!s.currentUser)return;
+  const u=s.currentUser,isProvider=u.role==='provider';
+  const mySkills=s.skills.filter(x=>x.providerEmail===u.email);
+  const mySkillIds=new Set(mySkills.map(x=>x.id));
+  const received=s.requests.filter(r=>mySkillIds.has(Number(r.skillId))).length;
+  const sent=s.requests.filter(r=>r.requester===u.email).length;
+  const initials=u.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  const roleBadge=isProvider?'<span class="role-tag rt-provider" style="margin-left:12px"><i class="fa-solid fa-chalkboard-user"></i> Service Provider</span>':'<span class="role-tag rt-seeker" style="margin-left:12px"><i class="fa-solid fa-magnifying-glass-dollar"></i> Service Seeker</span>';
+  document.getElementById('profile-header').innerHTML=`<div class="avatar">${initials}</div><div class="profile-info"><h2>${u.name} ${roleBadge}</h2><p><i class="fa-solid fa-building-columns"></i> ${u.college||'Not specified'}</p><p style="color:var(--mu);font-size:.9rem;margin-top:4px"><i class="fa-regular fa-envelope"></i> ${u.email}</p></div>`;
+  if(isProvider){
+    document.getElementById('profile-stats').innerHTML=`<div class="profile-stat gc"><h3>${mySkills.length}</h3><p>Skills Posted</p></div><div class="profile-stat gc"><h3>${received}</h3><p>Requests Received</p></div><div class="profile-stat gc"><h3>${unreadCount()}</h3><p>Unread</p></div>`;
+    document.getElementById('provider-profile-skills').style.display='block';
+    document.getElementById('seeker-profile-section').style.display='none';
+    const pc=document.getElementById('profile-skills-container'),pe=document.getElementById('profile-skills-empty');
+    pc.innerHTML='';pe.style.display=mySkills.length===0?'block':'none';
+    mySkills.forEach(sk=>{
+      const d=document.createElement('div');d.className='skill-card';
+      d.innerHTML=`<div class="sch"><span class="scat">${sk.category}</span><span class="scp">${sk.price}</span></div><h3>${sk.title}</h3><p class="scd">${sk.desc}</p><p class="scprov" style="margin-bottom:0"><i class="fa-solid fa-address-book"></i> ${sk.contact}</p>`;
+      pc.appendChild(d);
+    });
+  } else {
+    document.getElementById('profile-stats').innerHTML=`<div class="profile-stat gc"><h3>${sent}</h3><p>Requests Sent</p></div><div class="profile-stat gc"><h3>${s.skills.length}</h3><p>Skills Available</p></div><div class="profile-stat gc"><h3>6</h3><p>Categories</p></div>`;
+    document.getElementById('provider-profile-skills').style.display='none';
+    document.getElementById('seeker-profile-section').style.display='block';
+  }
+  const rb=document.getElementById('switch-role-btn');
+  if(rb)rb.innerText=isProvider?'Switch to Service Seeker':'Switch to Service Provider';
+}
+
+// ── Modal ──
+const modal=document.getElementById('request-modal');
+function openModal(id){
+  const s=getStore(),sk=s.skills.find(x=>x.id===id);if(!sk)return;
+  if(!s.currentUser){toast('Please login to request a service.','error');nav('login-view');return;}
+  if(sk.providerEmail===s.currentUser.email){toast('You cannot request your own service!','error');return;}
+  document.getElementById('req-provider-name').innerText=sk.provider;
+  document.getElementById('req-skill-title').innerText=sk.title;
+  document.getElementById('req-skill-id').value=sk.id;
+  document.getElementById('req-contact').value=s.currentUser.email;
+  modal.classList.add('active');
+}
+document.querySelector('.cm').addEventListener('click',()=>modal.classList.remove('active'));
+window.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('active');});
+
+function handleRequestService(){
+  const s=getStore();
+  s.requests.push({id:Date.now(),skillId:document.getElementById('req-skill-id').value,requester:s.currentUser.email,contact:document.getElementById('req-contact').value,message:document.getElementById('request-msg').value,read:false});
+  setStore(s);modal.classList.remove('active');document.getElementById('request-msg').value='';
+  toast('Request Sent!');updateUI();
+  if(s.currentUser.role==='seeker')renderDash();
+}
+
+document.querySelectorAll('.tp').forEach(i=>i.addEventListener('click',()=>{
+  const inp=document.getElementById(i.dataset.target);inp.type=inp.type==='password'?'text':'password';
+  i.classList.toggle('fa-eye-slash');i.classList.toggle('fa-eye');
+}));
+
+window.addEventListener('DOMContentLoaded',()=>{updateUI();renderHome();if(getStore().currentUser)renderDash();});
+</script>
+</body>
+</html>
